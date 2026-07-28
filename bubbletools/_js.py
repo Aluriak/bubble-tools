@@ -17,7 +17,10 @@ import os
 import sys
 import shutil
 import itertools
-import pkg_resources
+try:
+    from importlib.resources import files
+except ImportError:
+    from importlib_resources import files
 from bubbletools import utils
 from bubbletools.bbltree import BubbleTree
 from bubbletools.utils import reversed_graph
@@ -130,13 +133,13 @@ def bubble_to_dir(bblfile:str, jsdir:str, oriented:bool=False, **style):
         father_dir = os.path.split(jsdir.rstrip('/'))[0]
         if father_dir:
             assert os.path.isdir(father_dir), '{} must be a directory'.format(father_dir)
-        template_dir = pkg_resources.resource_filename('bubbletools', '_js_dir_template')
+        template_dir = files('bubbletools').joinpath('_js_dir_template')
         shutil.copytree(template_dir, jsdir, copy_function=shutil.copy)
         code_js_file = os.path.join(jsdir, 'js/graph.js')
     elif extension == '.html':  # write everything in a single file
         code_js_file, mode = jsdir, 'a'
-        template_dir = pkg_resources.resource_filename('bubbletools', '_js_dir_template')
-        with open(code_js_file, 'w') as ofd, open(template_dir+'/index.html') as hfd:
+        template_dir = files('bubbletools').joinpath('_js_dir_template')
+        with open(code_js_file, 'w') as ofd, template_dir.joinpath('index.html').open() as hfd:
             basehtml = hfd.read()
             script_to_replace = '<script src="js/graph.js"></script>'
             start = basehtml.find(script_to_replace)
