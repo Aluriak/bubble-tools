@@ -72,9 +72,9 @@ Submodules `validator` and `converter` provides the functionnalities described a
 
     from bubbletools import validate, convert
 
-    for log in validate(open('path/to/bubble.lp'), profiling=True):
+    for log in validate('path/to/bubble.bbl', profiling=True):
         print(log)
-    convert.to_dot(open('path/to/bubble.lp'), dotfile='path/to/dot.dot')
+    convert.bubble_to_dot('path/to/bubble.bbl', dotfile='path/to/dot.dot')
 
 ### python representation of the graph
 A lower level interface is the `BubbleTree` object, allowing one to manipulate the graph depicted by bubble data as python object.
@@ -82,7 +82,7 @@ See [unit tests](bubbletools/test/test_bbltree.py) for example of `BubbleTree` u
 
     from bubbletools import BubbleTree
 
-    tree = BubbleTree.from_bubble_file('path/to/bubble.lp')
+    tree = BubbleTree.from_bubble_file('path/to/bubble.bbl')
     print(tree.edges, tree.inclusions, tree.roots)
 
 `edges` is a mapping `predecessor -> set of successors`,
